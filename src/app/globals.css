@@ -1,0 +1,230 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* AI agent files, not app source */
+@source not "../../.agents";
+@source not "../../.claude";
+
+@custom-variant dark (&:is(.dark *));
+
+/* The automation cards pin and scroll sideways only when there is room for it
+   and the visitor is fine with motion. Otherwise they are a native scroller. */
+@custom-variant pin {
+  @media (min-width: 1024px) and (min-height: 740px) and (prefers-reduced-motion: no-preference) {
+    @slot;
+  }
+}
+@custom-variant unpin {
+  @media not ((min-width: 1024px) and (min-height: 740px) and (prefers-reduced-motion: no-preference)) {
+    @slot;
+  }
+}
+
+/* One focus style for the whole site: a 3px ring set off from the edge.
+   On dark surfaces set --focus-color; where the ring would be clipped, set a
+   negative --focus-offset. */
+@utility focus-ring {
+  outline: none;
+  &:focus-visible {
+    outline: 3px solid var(--focus-color, var(--color-teal-ink));
+    outline-offset: var(--focus-offset, 3px);
+  }
+}
+
+@theme {
+  --color-teal: #2e4a52;
+  --color-teal-ink: #16292e;
+  --color-teal-mute: #55707a;
+  --color-lime: #b7e552;
+  --color-olive: #55702a;
+  --color-mist: #f7faf3;
+  --color-wash: #f2f6f3;
+  --color-leaf: #eef5e0;
+  --color-line: #e3ebe7;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --shadow-panel: 0 12px 30px #2e4a521a;
+  --shadow-cta: 0 10px 24px #2e4a5240, inset 0 1px 0 #ffffff33;
+
+  --animate-enter: enter 700ms var(--ease-out) both;
+  --animate-enter-fade: enter-fade 500ms ease both;
+  --animate-draw: draw 500ms var(--ease-in-out) both;
+  --animate-fill: fill 7s linear both;
+
+  @keyframes enter {
+    from { opacity: 0; transform: translateY(var(--rise, 16px)); }
+  }
+  @keyframes enter-fade {
+    from { opacity: 0; }
+  }
+  /* For strokes with pathLength={1} and a dash of 1. */
+  @keyframes draw {
+    from { stroke-dashoffset: 1; }
+  }
+  @keyframes fill {
+    from { transform: scaleX(0); }
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: #16292e;
+  --card: oklch(1 0 0);
+  --card-foreground: #16292e;
+  --popover: oklch(1 0 0);
+  --popover-foreground: #16292e;
+  --primary: #2e4a52;
+  --primary-foreground: #ffffff;
+  --secondary: #f2f6f3;
+  --secondary-foreground: #16292e;
+  --muted: #f2f6f3;
+  --muted-foreground: #55707a;
+  --accent: #eef5e0;
+  --accent-foreground: #16292e;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #e3ebe7;
+  --input: #dce6e2;
+  --ring: #2e4a52;
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  a,
+  button {
+    touch-action: manipulation;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+.no-entrance :is(.animate-enter, .animate-enter-fade, .animate-draw) {
+  animation: none;
+}
+
+/* Entrances keep their fade but lose the movement and the delays. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-enter {
+    animation-name: enter-fade;
+    animation-delay: 0ms !important;
+  }
+  .animate-draw {
+    animation: none;
+  }
+}
