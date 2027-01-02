@@ -14,7 +14,7 @@ const questions: Question[] = [
   {
     question: "How long does it take?",
     answer:
-      "It depends on the workflow. You get a timeline with your written plan, before we start. For custom software, a first version typically takes 4–8 weeks.",
+      "It depends on the workflow. You get a timeline with your written plan, before we start. For custom software, a first version usually takes 1–2 weeks.",
   },
   {
     question: "What does it cost?",
